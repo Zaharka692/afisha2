@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Афиша — Мероприятия моего города</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    index.html — главный файл сайта.
+    Комментарии шагов:
+    - Шаг пользователя: выбрать тему (сделано) и сказать, что нужен сайт-афиша.
+    - Шаг ассистента: создать проект с HTML/CSS/JS, написать код и упаковать в архив.
+  -->
+  <header class="site-header">
+    <h1>Афиша — Мероприятия моего города</h1>
+    <form id="searchForm" class="search-form" onsubmit="return false;">
+      <input id="searchInput" placeholder="Поиск: концерт, выставка, театр..." />
+      <select id="categorySelect">
+        <option value="">Все категории</option>
+      </select>
+      <input id="dateInput" type="date" />
+      <button id="resetBtn" title="Сбросить фильтры">Сброс</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="eventsList" class="events-list" aria-live="polite">
+      <!-- Сюда js подставит карточки мероприятий -->
+    </section>
+
+    <aside class="sidebar">
+      <h2>Добавить мероприятие (локально)</h2>
+      <form id="addForm" class="add-form" onsubmit="return false;">
+        <input id="titleInput" placeholder="Название" required />
+        <input id="placeInput" placeholder="Место" required />
+        <input id="dateAddInput" type="date" required />
+        <select id="categoryAdd">
+          <option value="Концерт">Концерт</option>
+          <option value="Выставка">Выставка</option>
+          <option value="Театр">Театр</option>
+          <option value="Кино">Кино</option>
+          <option value="Детям">Детям</option>
+        </select>
+        <textarea id="descInput" placeholder="Краткое описание"></textarea>
+        <button id="addBtn">Добавить</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Модальное окно с деталями мероприятия -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="modalClose" class="modal-close" aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>Афиша — Мероприятия моего города</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
